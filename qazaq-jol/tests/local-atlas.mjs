@@ -215,6 +215,12 @@ try{
   assert.equal(actual.clip,stem)
   await s.waitForSelector('#result')
   assert.equal(await s.innerText('#text'),actual.text)
+  assert.equal(await s.innerText('#reason'),actual.feedback.kind)
+  assert.equal(await s.locator('#criteria span').count(),3)
+  assert.ok(s.url().endsWith('#'+stem))
+  if(stem.startsWith('route-')){
+   assert.equal((await s.innerText('#text mark')).toLowerCase(),actual.feedback.quote.toLowerCase())
+  }
   assert.match(actual.text,/[а-яәғқңөұүһі]/i)
   assert.equal(recognitions,i+1)
   assert.ok(await s.isHidden('#reference'))

@@ -42,6 +42,10 @@ audio{display:block;width:100%;margin-top:10px}
 #state:empty,[hidden]{display:none!important}
 #result{margin-top:26px;border-top:1px solid #d5e7e2;padding-top:20px}
 #text{font-size:21px;line-height:1.5;overflow-wrap:anywhere;margin:8px 0 16px}
+#text mark{background:#ffecae;color:inherit;padding:1px 0}
+#reason{font-weight:700;margin-bottom:4px;color:#065e57}
+#criteria{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin:14px 0 0}
+#criteria span{white-space:nowrap}
 #grade{display:block;color:#006658;font-size:19px;white-space:nowrap;background:#dff6ef;border-radius:11px;padding:4px 12px}
 details{margin-top:16px;border-radius:12px;padding:12px 14px;background:#f2f7f7}
 summary{cursor:pointer;color:#116762;font-weight:600}
@@ -84,7 +88,9 @@ summary{cursor:pointer;color:#116762;font-weight:600}
 <div id="result" hidden aria-live="polite">
 <div class="row"><h3>Распознанная речь</h3><strong id="grade" title="Предварительная оценка"></strong></div>
 <p id="text" lang="kk"></p>
+<p id="reason"></p>
 <p id="tip"></p>
+<div id="criteria" aria-label="Баллы по критериям"></div>
 <details><summary>Сравнить со сверенным текстом</summary><p id="reference" lang="kk"></p></details>
 </div>
 </article>
@@ -116,7 +122,7 @@ function select(clip){
  el('record').textContent='Запись № '+Number(n);
  el('result').hidden=true;
  document.querySelector('details').open=false;
- for(const id of ['text','reference','grade','tip'])el(id).textContent='';
+ for(const id of ['text','reference','grade','reason','tip','criteria'])el(id).textContent='';
  label.textContent='Расшифровать';
  submit.disabled=false;
  el('state').textContent='Распознавание запустится на этом компьютере после нажатия.';
@@ -139,7 +145,19 @@ submit.onclick=async()=>{
   if(!response.ok)throw Error();
   const row=await response.json();
   if(request!==controller||selected!==clip||row.clip!==clip)return;
-  el('text').textContent=row.text;
+  const quote=row.feedback.quote||'';
+  const start=quote?row.text.toLowerCase().indexOf(quote.toLowerCase()):-1;
+  if(start>=0){
+   const mark=document.createElement('mark');
+   mark.textContent=row.text.slice(start,start+quote.length);
+   el('text').replaceChildren(row.text.slice(0,start),mark,row.text.slice(start+quote.length));
+  }else el('text').textContent=row.text;
+  el('reason').textContent=row.feedback.kind;
+  el('criteria').replaceChildren(...['Выполнение задания','Связность речи','Уместность слов'].map((title,i)=>{
+   const score=document.createElement('span');
+   score.textContent=title+' '+row.feedback.scores[i]+'/2';
+   return score;
+  }));
   el('reference').textContent=row.reference;
   el('grade').textContent=row.feedback.grade+' / 10';
   el('tip').textContent='Предварительная оценка по расшифровке. '+row.feedback.tip;
@@ -172,9 +190,14 @@ for(const clip of clips){
  button.setAttribute('aria-label',topics[task][0]+' · запись № '+Number(n));
  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-13v14m4-10v6"/></svg>';
  button.append('№ '+Number(n));
- button.onclick=()=>select(clip);
+ button.onclick=()=>{history.replaceState(null,'','#'+clip);select(clip)};
  list.append(button);
 }
-select(clips[0]);
+function openClip(){
+ const id=location.hash.slice(1);
+ select(clips.includes(id)?id:clips[0]);
+}
+window.addEventListener('hashchange',openClip);
+openClip();
 </script>
 </html>
