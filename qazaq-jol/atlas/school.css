@@ -1,0 +1,136 @@
+#welcome[hidden],#journey[hidden],#teacher[hidden],.school [hidden],#lesson [hidden]{display:none!important}
+[data-school] #dock{grid-template-columns:repeat(4,minmax(0,1fr));max-width:435px}
+#welcome{min-height:100dvh;background:linear-gradient(145deg,#def5f1,#f8f9ed);display:grid;place-items:center;padding:26px;color:#173a43;font:16px/1.5 'Segoe UI',Arial,sans-serif}
+.qentry{display:grid;grid-template-columns:46% 54%;background:white;max-width:945px;width:100%;min-height:568px;overflow:hidden;border-radius:32px;box-shadow:0 22px 70px #205e5221,0 4px 0 #1d454612}
+.qland{position:relative;overflow:hidden;background:linear-gradient(#d2f3fb 25%,#fffae0);padding:36px}
+.qbrand,.qmain,.qroles button,.qdemo{display:inline-flex;align-items:center;gap:8px}
+.qbrand{font-size:22px;color:#105a50;font-weight:800;letter-spacing:-.05em}
+.qbrand svg{width:32px;height:36px}
+.qintro{position:relative;z-index:1;margin-top:42px}
+.qintro h1,.qaccess h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.04em;line-height:1.16;margin:12px 0 14px}
+.qintro p{font-size:19px;max-width:310px;line-height:1.45;margin:0}
+.qsky{position:absolute;bottom:0;left:0;width:100%;height:56%}
+.qfriend{position:absolute;bottom:6%;left:27%;width:44%}
+.qfriend svg{display:block;width:100%;max-height:246px;filter:drop-shadow(1px 8px 3px #04442524)}
+.qaccess{align-self:center;min-width:0;background:white;padding:40px clamp(26px,4vw,56px);overflow-wrap:anywhere}
+.qaccess h2{font-size:clamp(25px,3vw,32px);margin:8px 0 22px}
+.qkicker{font-weight:750;color:#00756d;letter-spacing:.11em;font-size:12px}
+#welcome button{cursor:pointer;border:none;font:inherit;font-weight:650}
+.qform,.qform label,.qcolumn{display:grid;gap:15px;min-width:0}
+.qform label{gap:6px;font-size:14px;color:#284951;font-weight:600}
+.qform :is(input,select,textarea),#grade [name=grade]{width:100%;font:400 16px/1.4 'Segoe UI',Arial,sans-serif;color:#173a43;min-width:0;border-radius:12px;border:1px solid #c8dbd9;padding:11px 13px;background:#fbfdfc;resize:vertical}
+.qform :is(input,select,textarea):focus,#grade [name=grade]:focus{border-color:#16857d;outline:3px solid #d1f4ef}
+.qform [role=status]:empty,#deskMessage:empty{display:none}
+#auth .qRemember{display:flex;align-items:center;gap:9px;cursor:pointer}
+#auth .qRemember input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:#007b72}
+.qform p[role=status]{color:#9f3f23;font-size:14px;margin:0}
+.qroles{display:flex;gap:4px;background:#eaf3f2;padding:4px;border-radius:15px}
+.qroles button{flex:1;justify-content:center;color:#526973;min-height:42px;border-radius:12px;background:transparent}
+.qroles button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #13434422;color:#00675e}
+.qroles svg,.qmain svg,.qdemo svg,.qpath>svg,.school button svg{width:21px;height:21px}
+#welcome .qmain{margin:4px 0;width:100%;justify-content:center;min-height:49px;border-radius:14px;background:#007d78;color:white;box-shadow:0 4px #005958}
+#welcome .qmain:hover{background:#006b67}
+#welcome button:disabled,.school button:disabled{cursor:default;opacity:.7}
+.qswap{margin:20px 0 12px;font-size:15px;text-align:center}
+.qswap button,.qdemo{background:none;color:#006e67}
+.qdemo{font-size:14px;color:#506d76;display:flex;justify-content:center;text-decoration:none}
+.qdemo:hover,.qswap button:hover{text-decoration:underline}
+.qpath{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:4px;font-size:14px;font-weight:600;margin:20px 0;color:#19685c}
+.qpath div{width:27%}
+.qpath div svg{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:6px}
+.qquestion,.qadvice,.read-story,#deskMessage:not(:empty){background:#e3f5ef;color:#185e59;border-radius:16px;padding:16px 18px;line-height:1.55}
+#lesson:has(#booth[data-mode=preview]) .qpath{display:none}
+#lesson .read-story{font-size:19px;white-space:pre-line}
+#page #retellPractice{display:grid;grid-template-columns:42px 1fr 20px;text-align:left;width:100%;gap:12px;margin:20px 0;align-items:center;background:#ddf5ec;border:1px solid #c0e6dc;box-shadow:0 3px 0 #badcd3}
+#page #retellPractice svg{width:22px;height:22px}
+#page #retellPractice svg:first-child{height:42px;width:42px;padding:8px;border-radius:13px;background:#fff}
+#retellPractice small{display:block;font-weight:400;font-size:14px}
+#lesson .coach b,.qtask>div,.qsheet p,#review p{white-space:pre-line}
+.qform select{max-width:100%}
+.qform label{grid-template-columns:minmax(0,1fr)}
+#lesson #reread{width:100%}
+#lesson .qgrade{font-size:30px;color:#00766e}
+#lesson{overflow-wrap:anywhere}
+.school{overflow-wrap:anywhere}
+.qrow,.qtask,.desk .qlist,#page .school .my-work summary,.qteacher{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.school .qrow,.qtask{flex-wrap:wrap}
+.qteacher{margin:0 0 22px;border-radius:24px;background:linear-gradient(117deg,#cef1e8,#daeffe);padding:24px 34px}
+.qteacher h1{margin:6px 0}
+.qteacher svg{width:100px;flex:none}
+.desk.school .switch{display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr;width:100%;margin-top:0}
+.qgrid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,1.7fr);align-items:start;gap:22px}
+.qgrid.qcreate{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.qsheet,.qstats>div{background:white;padding:20px;border:1px solid #d6e6e4;border-radius:19px;box-shadow:0 3px 0 #27484809}
+.qsheet{margin:0 0 14px}
+.school summary{color:#18545a;font-weight:650;cursor:pointer}
+.school summary+*,.school details .qtask,.school article button,.qsheet form,.qsheet .save{margin-top:14px}
+.qsheet h3,.qtask h3{margin:6px 0;color:#173a43}
+.qsheet h3:not(:first-child){margin-top:14px}
+.desk .qsheet h2{margin-bottom:12px}
+.school small{color:#4b6870;font-weight:500;line-height:1.35}
+.desk .qlist{width:100%;text-align:left;margin:10px 0}
+.desk .qlist[aria-pressed=true]{background:#ddf7ef;border-color:#329e8e;color:#006764}
+.desk .qlist small,.my-work small,.qtask strong{display:block;margin:5px 0}
+.qmark,.qcode{padding:7px 13px;background:#dff6ef;border-radius:12px;color:#00665f;white-space:nowrap}
+.qcode b{letter-spacing:.12em}
+#grade [name=grade]{width:90px}
+.school footer{margin-top:32px}
+.qstats,.qsub{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:18px 0 12px}
+.qstats>div{font-size:14px;padding:16px 18px;color:#43646a;font-weight:550}
+.qstats strong,.qsub strong{display:block;font-size:26px;line-height:1.4;color:#00766f;font-weight:750}
+.qstats small{font-size:17px}
+.qsub>div{background:#f5f8f8;border-radius:12px;padding:11px;font-size:14px}
+.qsub strong{font-size:18px}
+#page .qadvice{color:#185e59}
+#page .school .qsoft{background:#e2f0ee;color:#155e59;padding:9px 14px;border-radius:12px;font-size:14px}
+#page #goDiary{width:100%;margin:8px 0 4px}
+#page .qtask>div{flex:1 1 260px}
+#page .qtask button{width:auto}
+.qcity{display:grid;grid-template-columns:23% 1fr 62px;gap:10px;align-items:center;padding:8px 0}
+.qcity progress{width:100%;accent-color:#007d78}
+.qcheck{display:flex;gap:12px;align-items:center;margin-top:13px}
+.qcheck input{width:20px;height:20px;accent-color:#007d78}
+@media(max-width:800px){
+ .qgrid,.qgrid.qcreate{grid-template-columns:minmax(0,1fr);gap:12px}
+ .qland{padding:25px}
+ .qintro p{font-size:17px}
+ .qintro{margin-top:30px}
+ .qteacher{padding:20px}
+}
+@media(max-width:680px){
+ #welcome{padding:12px;align-items:start}
+ .qentry{grid-template-columns:100%;max-width:460px;border-radius:22px;min-height:auto}
+ .qland{padding:18px 20px;height:185px}
+ .qintro{margin:0}
+ .qintro h1{font-size:22px;margin:5px 0}
+ .qintro p{font-size:14px;width:64%;line-height:1.3}
+ .qsky{height:100%;width:100%;left:30%;mask-image:linear-gradient(90deg,transparent 15%,black 55%)}
+ .qfriend{left:auto;right:3%;bottom:3%;width:31%}
+ .qfriend svg{max-height:147px}
+ .qaccess{padding:22px 20px}
+ .qaccess h2{margin-bottom:15px}
+ .qbrand{font-size:19px;gap:4px}
+ .qbrand svg{width:26px;height:29px}
+ .qform{gap:12px}
+ .qform label{gap:4px}
+ .qswap{font-size:14px}
+ .qteacher svg{width:66px}
+ .qteacher span{font-size:14px}
+ .desk.school .switch{grid-template-columns:1fr 1fr}
+ .desk.school header .qrow{gap:5px}
+ .desk.school header button{padding:8px;font-size:13px}
+ .desk.school .filters{flex-wrap:wrap}
+ .desk.school .filters label{flex-basis:125px}
+ .qsheet{padding:15px}
+ .qstats,.qsub{gap:6px}
+ .qstats>div,.qsub>div{border-radius:13px;font-size:12px;padding:12px 7px}
+ .qstats strong{font-size:21px}
+ .qstats small{font-size:13px}
+ .qmark{padding:6px 9px}
+ .qpath{font-size:12px}
+ #page .school .qrow h1{font-size:24px}
+ #page .school .qrow h2{font-size:21px}
+}
+
+[data-school] #dock button{position:relative}
+.qbadge{position:absolute;top:0;right:6%;border-radius:16px;min-width:18px;padding:2px 5px;background:#a23f18;color:white;font-size:11px;line-height:14px}

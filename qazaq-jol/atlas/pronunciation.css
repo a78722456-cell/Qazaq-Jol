@@ -1,0 +1,52 @@
+body :is(#journey,#lesson,#teacher,#welcome,#arcade) :is(.qListen,.qSound){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:34px;min-height:34px;
+ margin:0;padding:6px 10px;border:1px solid #91cfc4;border-radius:18px;
+ background:#f9fffd;color:#08645e;font-family:inherit;font-size:14px;font-weight:650;line-height:1.25;
+ vertical-align:middle;box-shadow:0 2px 0 #c0e5dc;cursor:pointer;text-align:center;
+}
+body :is(#journey,#lesson,#teacher,#welcome,#arcade) .qListen:has(svg:only-child):not([data-slow]){padding:7px}
+body :is(#journey,#lesson,#teacher,#welcome,#arcade) :is(.qListen,.qSound) svg{width:18px;height:18px;flex:none;margin:0;color:currentColor}
+body :is(#journey,#lesson,#teacher,#arcade) .qListen:hover{background:#dcf4ec}
+body :is(#journey,#lesson,#teacher,#arcade) .qPlaying.qListen{color:white;background:#047b70;border-color:#047b70}
+body :is(#journey,#lesson,#teacher,#arcade) .qSound[aria-pressed=false]{background:#f3f5f6;color:#54696a;box-shadow:none;border-color:#b4c8c6}
+body :is(#journey,#lesson,#teacher,#arcade) .qSound span{font:inherit;color:inherit;margin:0}
+.qSound[aria-pressed=false] svg{opacity:.5}
+.qVoiceTools{display:flex;gap:8px;justify-content:flex-start;align-items:center;flex-wrap:wrap;margin:9px 0 3px}
+.gEnd .qVoiceTools{justify-content:center;margin:0}
+body :is(#lesson,#journey,#teacher,#welcome) button.qToken{
+ display:inline;width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;box-shadow:none;
+ font:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;background:none;border-radius:3px;
+ text-decoration:underline dotted #488b8088;text-underline-offset:3px;cursor:pointer;overflow-wrap:anywhere;
+}
+body :is(#lesson,#journey,#teacher,#welcome) button.qToken:is(:hover,.qPlaying){background:#fff2a4;color:#094c49;text-decoration:none}
+#welcome .qListenTip{font-size:14px;color:#496766;margin:8px 0 12px}
+body #lesson .coach .qListen{flex:none;margin-left:auto}
+body #lesson .coach>div{min-width:0}
+body #lesson .coach .qToken{color:#704414}
+body #lesson :is(.qListen,.qToken):disabled{opacity:.58;cursor:default;text-decoration:none}
+body #lesson .wordSwap{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qAudioError{color:#96391f}
+.qLibrary{background:white;border:1px solid #c3e1da;border-radius:20px;margin:16px 0;padding:14px 18px;text-align:left}
+.qLibrary summary{cursor:pointer;color:#125e58;display:flex;align-items:center;gap:9px;font-weight:750}
+.qLibrary summary small{margin-left:auto;font-weight:600;color:#4a6768}
+.qLibrary summary:after{content:'⌄';font-size:20px;line-height:1}
+.qLibrary[open] summary:after{transform:rotate(180deg)}
+.qLibrary input{margin:14px 0 6px;width:100%;background:#f4faf8;color:#164249;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9acbc3;border-radius:14px;box-sizing:border-box}
+.qMatches{max-height:min(41vh,360px);overflow:auto;overscroll-behavior:contain}
+.qMatches>div{display:flex;align-items:center;gap:7px;padding:10px 4px;border-bottom:1px solid #e6efec}
+.qMatches>div>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.qMatches small{display:block;color:#4a696a;font-size:14px;margin-top:1px}
+#arcade .qPracticeWord{display:flex;align-items:center;gap:6px}
+#arcade .qPracticeWord [data-practice]{flex:1;min-width:0}
+#arcade .qIdea{display:inline-flex;align-items:center;gap:1px;white-space:nowrap;margin:3px}
+#arcade .gHead .qSound{margin-top:10px}
+@media(max-width:540px){
+ .qLibrary{padding:12px}
+ .qLibrary summary{gap:6px;font-size:15px}
+ .qLibrary summary small{font-size:12px}
+ body #lesson .coach{gap:7px}
+ body #lesson .coach>svg{width:38px;height:44px}
+ .qVoiceTools{gap:5px}
+ body #lesson .qVoiceTools .qListen{font-size:13px;padding:7px}
+ #arcade .gCollection.gPractice>div{grid-template-columns:1fr}
+}

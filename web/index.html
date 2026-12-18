@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Söyle · Казахский язык</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="ui.js"></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M9 22h6"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9 9h.1M13 9h.1M17 9h.1M5 12h.1M9 12h.1M13 12h.1M17 12h.1M8 15h8"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18c0-6-4-4-4-10a7 7 0 0114 0c0 6-4 4-4 10zM10 22h4"/></symbol>
+</svg>
+<header><div class="wrap top"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#097968"/><path d="M9 18v5m5.5-11v16M20 8v24m5.5-19v14M31 17v6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Söyle</div>
+<nav><button id="student" class="selected"><svg><use href="#cap"/></svg>Ученик</button><button id="teacher"><svg><use href="#book"/></svg>Учитель</button></nav>
+<span class="local"><i></i>Локальный режим</span></div></header>
+<main class="wrap">
+<section id="practice">
+<div class="eyebrow">Казахский язык <b>·</b> 7 класс</div>
+<h1>Тренировка устной речи</h1>
+<div id="tabs"></div>
+<div class="grid">
+<article class="task">
+<div id="number" class="eyebrow"></div>
+<h2 lang="kk" id="prompt"></h2><p id="translation"></p>
+<div id="figure"></div>
+<div class="support"><svg><use href="#bulb"/></svg><div><strong>Слова для связности</strong>
+<div lang="kk">Алдымен <span>→</span> Содан кейін <span>→</span> Соңында</div></div></div>
+</article>
+<article id="answer" aria-live="polite"></article>
+</div>
+</section>
+<section id="desk" hidden></section>
+<p id="error" role="alert"></p>
+<footer><svg><use href="#lock"/></svg>Ответы хранятся только на этом устройстве до остановки сервера.</footer>
+</main></body></html>

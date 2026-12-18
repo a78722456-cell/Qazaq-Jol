@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Söyle · Стенд разработчика</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body><header><div class="wrap top"><div class="brand">Söyle Lab</div><strong>Gemini 3.1 Flash-Lite</strong><div class="local">Только для разработчиков 18+</div></div></header>
+<main class="wrap">
+<div class="eyebrow">Тестирование модели</div><h1>Сравнение Gemini и локальных правил</h1>
+<p>Запрос уходит в Google только по кнопке отправки. Используйте искусственные примеры или синтетическую речь без персональных данных. Данные учеников и записи добровольцев сюда загружать нельзя.</p>
+<article id="gate" class="login"><h2>Вход на стенд</h2>
+<form id="login"><input type="password" aria-label="Ключ стенда" id="key" placeholder="Lab key из терминала" required>
+<button class="primary">Открыть стенд</button></form></article>
+<section id="bench" hidden>
+<div class="grid">
+<article>
+<div class="row"><select id="task" aria-label="Тема"></select><button id="exit">Выйти</button></div>
+<h3 id="prompt" lang="kk"></h3>
+<div class="examples" id="examples"></div>
+<label>Тестовая фраза<textarea id="text" maxlength="1500" lang="kk"></textarea></label>
+<button id="send" class="primary">Отправить текст в Gemini</button>
+<h3>Синтетическая речь · до 60 секунд</h3>
+<input id="file" aria-label="Синтетическая запись" type="file" accept="audio/*">
+<button id="audio" class="primary">Отправить аудио в Gemini</button>
+</article>
+<article id="report" aria-live="polite"><h2>Результат</h2><p>Здесь появятся текст, цитата, три оценки и время запроса.</p></article>
+</div>
+</section>
+<p id="error" role="alert"></p>
+</main></body></html>

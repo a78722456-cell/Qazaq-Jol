@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qazaq Jol · Карта путешествий</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+<main id="welcome" hidden></main>
+<div id="journey">
+ <div class="jol withCity">
+  <section class="field">
+   <div class="terrain" role="region" aria-label="Карта путешествия. Стрелки перемещают карту, плюс и минус меняют масштаб." tabindex="0"></div>
+   <div class="top"><div class="brand" id="brand"></div><div class="overall" id="overall"></div></div>
+   <div class="floating"><div class="scale"><button id="zoomIn" aria-label="Приблизить">+</button><button id="zoomOut" aria-label="Отдалить">−</button></div><div class="return" id="return" hidden><button id="center" aria-label="К текущей точке">◎</button></div></div>
+   <div class="tools-map"><button id="countryView"><span>Весь Казахстан</span></button><button id="frame" hidden>Участок пути</button></div>
+   <span class="mapnote">Учебная схема маршрута</span>
+   <div class="credit">Natural Earth · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+   <div class="toast" id="toast" role="status" hidden></div>
+  </section>
+  <aside>
+   <div class="mobile-handle"><button id="sheet" class="city-title" aria-expanded="true">Маршрут</button></div>
+   <div class="side-content">
+    <div class="heading"><h1 id="city"></h1></div>
+    <section id="panel" class="point-body"></section>
+    <section id="cities"></section>
+    <details class="itinerary" id="itinerary" hidden><summary>Все остановки города</summary><div id="stops"></div></details>
+    
+   </div>
+  </aside>
+<section hidden id="page" tabindex="-1"></section>
+<nav id="dock" aria-label="Разделы приложения"></nav>
+ </div>
+</div>
+<main id="teacher" hidden></main>
+<dialog aria-labelledby="lesson-title"><button id="close" aria-label="Закрыть">×</button><section id="lesson"></section></dialog>
+<script>
+const data=/*DATA*/;
+/*MAP*/
+/*RECORD*/
+/*APP*/
+</script>
+</html>

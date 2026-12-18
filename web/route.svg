@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260">
+<defs>
+<pattern id="windows" width="16" height="19" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="10" height="13" rx="1" fill="#426480"/><path d="M2 7h10M7 2v13" stroke="#b1d4e5"/></pattern>
+<g id="tree"><ellipse cx="0" cy="2" rx="13" ry="4" fill="#89be92"/><path d="M0 0v-24" stroke="#6d7055" stroke-width="4"/><ellipse cy="-24" rx="12" ry="17" fill="#35876c"/><ellipse cx="-4" cy="-27" rx="9" ry="14" fill="#60ac72"/></g>
+<g id="pine"><path d="M0 0v-25" stroke="#816a49" stroke-width="5"/><path d="M-15-6L0-51 15-6Z" fill="#28836e"/><path d="M-15-6L0-51V-6Z" fill="#46a481"/></g>
+<g id="column"><rect width="11" height="48" fill="#fff7dc"/><rect width="4" height="48" x="8" fill="#deb883"/><path d="M-2 0h16M-2 48h16" stroke="#f8d7a7" stroke-width="5"/></g>
+</defs>
+<rect width="560" height="260" fill="#e7eddc"/>
+<path d="M0 33H560M0 150H560M0 214H560M78 0V260M226 0V260M341 0V260M500 0V260" stroke="#fffdf2" stroke-width="16"/>
+<path d="M0 260L190 0M371 260L560 175" stroke="#fffdf2" stroke-width="12"/>
+<path d="M-10 38Q124 79 158 28T329 0M377 280Q435 207 584 228" stroke="#b1dee1" fill="none" stroke-width="26"/>
+<g fill="#c8e3b1"><rect x="2" y="79" width="150" height="115" rx="21"/><rect x="244" y="35" width="80" height="101" rx="23"/><rect x="380" y="25" width="170" height="101" rx="24"/><rect x="241" y="173" width="90" height="31" rx="13"/></g>
+<g fill="#d5d9c6"><rect x="365" y="175" width="41" height="22" rx="5"/><rect x="411" y="175" width="15" height="22" rx="4"/><rect x="7" y="6" width="53" height="18" rx="4"/><rect x="530" y="165" width="39" height="26" rx="6"/></g>
+<path d="M86 208H184Q206 208 206 186V113Q206 94 226 94H467" fill="none" stroke="#fffdf6" stroke-width="28"/>
+<path d="M86 208H184Q206 208 206 186V113Q206 94 226 94H467" fill="none" stroke="#008571" stroke-linecap="round" stroke-width="5" stroke-dasharray="7 10"/>
+<path d="M146 199l14 9-14 9zM196 161l10-16 10 16zM354 85l16 9-16 9z" fill="#007663"/>
+<g stroke="white" stroke-width="4" fill="#097968"><circle cx="86" cy="208" r="9"/><circle cx="206" cy="94" r="9"/></g>
+<use href="#pine" x="180" y="85"/><use href="#tree" x="157" y="97"/><use href="#tree" x="28" y="198"/>
+<use href="#tree" x="157" y="189"/><use href="#pine" x="262" y="81"/><use href="#pine" x="298" y="76"/><use href="#tree" x="280" y="84"/><use href="#tree" x="314" y="84"/>
+<use href="#tree" x="380" y="70"/><use href="#pine" x="534" y="108"/><use href="#tree" x="519" y="111"/><use href="#tree" x="484" y="216"/><use href="#pine" x="504" y="209"/><use href="#tree" x="520" y="216"/><use href="#tree" x="294" y="200"/><use href="#tree" x="274" y="192"/>
+<g transform="translate(32 95)">
+<rect y="32" width="108" height="53" fill="#e88f64"/><path d="M-5 33L5 19H103L113 33" fill="#ae5446"/>
+<rect y="35" width="108" height="40" fill="url(#windows)"/>
+<rect x="33" y="13" width="42" height="72" fill="#ffcf85"/><path d="M54 0L29 17H79Z" fill="#bc5545"/>
+<circle cx="54" cy="30" r="9" fill="#fffbee"/><path d="M54 24v6l5 2" stroke="#274762" fill="none" stroke-width="2"/>
+<path d="M43 85V55h22v30" fill="#325672"/><path d="M39 54H69M-4 85H112" stroke="#804c42" stroke-width="5"/><path d="M54 58v25" stroke="#f5c593" stroke-width="2"/>
+</g>
+<g transform="translate(405 22)">
+<rect y="29" width="96" height="59" fill="#765f56"/>
+<use href="#column" x="4" y="33"/><use href="#column" x="29" y="33"/><use href="#column" x="55" y="33"/><use href="#column" x="80" y="33"/>
+<path d="M-6 30L48 0L102 30Z" fill="#f2b365"/><path d="M-6 28L48 0L102 28" fill="none" stroke="#bd7044" stroke-width="5"/>
+<path d="M-4 31H100M-4 88H100" stroke="#ffe2ad" stroke-width="6"/><path d="M-9 94H105" stroke="#bd8259" stroke-width="5"/>
+<path d="M37 13l11 3 11-3v10l-11 3-11-3z" fill="white"/>
+</g>
+<path d="M385 95C380 84 366 78 366 63a19 19 0 1138 0q0 12-19 32" fill="#ef6944" stroke="#fff" stroke-width="3"/><circle cx="385" cy="63" r="7" fill="#fff"/>
+<g fill="#193f43"><rect x="42" y="221" width="88" height="29" rx="10"/><rect x="231" y="108" width="105" height="29" rx="10"/><rect x="392" y="125" width="124" height="29" rx="10"/></g>
+<g fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle"><text x="86" y="241">Мектеп</text><text x="283" y="128">Саябақ</text><text x="454" y="145">Кітапхана</text></g>
+</svg>

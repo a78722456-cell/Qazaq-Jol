@@ -1,0 +1,31 @@
+{
+ "name": "qazaq-jol",
+ "private": true,
+ "version": "1.0.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite --host 127.0.0.1",
+  "build": "tsc --noEmit && vite build && node build.mjs",
+  "test": "node --experimental-strip-types --test tests/logic.mjs tests/runner.mjs",
+  "test:browser": "node tests/browser.mjs",
+  "test:media": "node tests/media.mjs"
+ },
+ "devDependencies": {
+  "@types/react": "^19.1.0",
+  "@types/react-dom": "^19.1.0",
+  "esbuild": "^0.25.12",
+  "playwright": "^1.55.0",
+  "react": "^19.1.1",
+  "react-dom": "^19.1.1",
+  "typescript": "^5.8.3",
+  "vite": "^6.4.0"
+ },
+ "dependencies": {
+  "@fontsource-variable/nunito": "5.2.6",
+  "@fontsource/russo-one": "5.2.6",
+  "@react-three/fiber": "9.3.0",
+  "@types/three": "0.179.0",
+  "lucide-react": "0.539.0",
+  "three": "0.179.1"
+ }
+}

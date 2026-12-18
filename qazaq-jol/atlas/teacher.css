@@ -1,0 +1,237 @@
+﻿/* Устный ответ */
+#booth{text-align:center;margin-top:18px;padding-top:6px;border-top:1px solid #dfecec}
+#lesson #guide{color:#425e65;max-width:340px;margin:12px auto 20px}
+#lesson #booth #mic{display:inline-grid;place-items:center;background:#007d78;color:white;width:80px;height:80px;padding:0;border-radius:50%;box-shadow:0 5px #005b5a,0 0 0 10px #e2f6f3;border:0;margin:6px auto 18px}
+#mic svg{width:36px;height:36px}
+#lesson #booth[data-mode=live] #mic{background:#d54c45;box-shadow:0 4px #ae3737,0 0 0 9px #fde2df;animation:breathing 1.5s ease infinite}
+#lesson #booth[data-mode=preview] #mic{width:auto;height:auto;min-height:40px;border-radius:12px;background:#edf6f7;color:#275765;box-shadow:none;margin:0 auto;padding:8px 14px;font-size:14px}
+#booth .square{width:23px;height:23px;background:white;border-radius:5px}
+#clock{font-variant-numeric:tabular-nums;font-size:15px;display:block}
+#booth[data-mode=preview] #clock{display:none}
+#meter:not([hidden]){display:flex;justify-content:center;align-items:center;gap:4px;height:40px}
+#meter i{height:30px;width:4px;border-radius:8px;background:#d54c45;animation:wave .85s ease infinite alternate;animation-delay:calc(var(--beat)*-.23s)}
+#booth small{display:block;color:#57727a;font-size:13px;margin-top:10px}
+#booth #msg:not(:empty){margin:15px auto;color:#92511a}
+#booth audio:not([hidden]){margin:16px 0 0}
+#lesson #submitVoice{margin-top:14px}
+#lesson .model .listen{margin-top:12px}
+#lesson .explain,#lesson #guide{line-height:1.55}
+#lesson summary, #teacher summary,.roster summary,.my-work summary,.map-help summary{cursor:pointer}
+
+
+#page .roster,#page .my-work,.map-help{margin:12px 0;background:white;border:1px solid #d8e4e6;border-radius:16px;padding:15px}
+#page .roster summary,#page .my-work summary,.map-help summary{font-weight:650;color:#1a5660}
+#page .roster button{background:#e9f5f4;margin:6px 8px 4px 0}
+#page .roster input{display:block;font:inherit;padding:10px;border-radius:10px;border:1px solid #b9cccf;margin-top:6px;width:100%}
+#page #addStudent{margin-top:18px}
+#page #myAnswers p{color:#43606a}
+#page .my-work[open] summary{margin-bottom:12px}
+#teacher{background:#f3f8f7;min-height:100dvh;color:#173a43;font:16px/1.48 'Segoe UI',Arial,sans-serif}
+.desk{max-width:1100px;margin:auto;padding:22px 28px 64px}
+.desk header,.switch,.filters,.pills,.criterion,.criterion>div{display:flex;align-items:center;gap:10px}
+.desk header{justify-content:space-between;margin:0 0 22px}
+.desk a{color:#00726e;font-weight:650;text-decoration:none}
+.desk h1,.desk h2{margin:0 0 8px;line-height:1.2;letter-spacing:-.03em}
+.desk h1{font-size:clamp(28px,4vw,40px)}
+.desk h2{font-size:23px}
+.desk p{color:#4d6873;margin:6px 0 15px}
+.desk button,.desk textarea,.desk select{border:1px solid #d1e0e1;background:white;color:#173a43;font:inherit;min-height:44px;padding:10px 14px;border-radius:13px}
+.desk button{cursor:pointer;font-weight:650}
+.desk button:hover{border-color:#349d90}
+.desk .switch{display:inline-flex;padding:5px;border-radius:18px;background:#e1eeec;gap:4px;margin:8px 0 22px}
+.desk .switch button{background:transparent;border:none;font-size:15px;line-height:1.2}
+.desk .switch button[aria-pressed=true],.desk .save,.desk #demoStart{background:#007d78;color:white;box-shadow:0 3px 0 #005d5b}
+.desk .filters{margin-bottom:18px;gap:18px}
+.filters label{flex:1;font-size:14px;color:#526d73;min-width:0}
+.filters select{display:block;width:100%;margin-top:4px;font-size:16px}
+.desk .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.desk .metrics span,.desk .patterns,#review,.desk .empty{background:white;border:1px solid #dae6e4;border-radius:21px;padding:18px 22px;box-shadow:0 3px 0 #dfeae7}
+.desk .metrics b{font-size:28px;display:block;color:#007d78}
+.desk .metrics span:nth-child(2) b{color:#a55620}
+.desk summary,.desk legend{font-weight:700;font-size:17px}
+.desk .trend{display:grid;grid-template-columns:minmax(130px,230px) minmax(30px,1fr) 63px;gap:12px;align-items:center;font-size:14px;margin:9px 0}
+.desk progress{width:100%;height:12px;accent-color:#0b9088}
+.desk .pills{flex-wrap:wrap}
+#saved:not(:empty){background:#d9f6ec;border-radius:14px;padding:14px;color:#005c4c;margin-top:16px}
+.workbench{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2.1fr);gap:26px;margin-top:30px;align-items:start}
+#inbox{display:grid;gap:10px;max-height:85dvh;overflow:auto;padding:3px;scrollbar-width:thin}
+#inbox button{text-align:left;display:grid;gap:5px;border-radius:17px;padding:14px 16px;font-weight:400;overflow-wrap:anywhere}
+#inbox button[aria-pressed=true]{background:#e2f6f2;outline:2px solid #148e83}
+#inbox small{color:#476473}
+#review{padding:24px;scroll-margin:15px;overflow-wrap:anywhere}
+#review .reference{padding:14px 18px;background:#e8f6f4;border-radius:14px;color:#135f60}
+#review .reference strong{display:block;margin-top:5px}
+#review audio{width:100%;margin:16px 0}
+#review details{padding:12px 14px;background:#fff4e3;border-radius:14px}
+#review ul{margin:10px 0;padding-left:20px}
+#grade>label{display:block;font-weight:650;margin:20px 0}
+#grade textarea{display:block;width:100%;margin-top:8px;resize:vertical;font-weight:400}
+#grade fieldset{padding:0;margin:22px 0;border:0;min-width:0}
+#grade fieldset p{font-size:14px}
+.criterion{justify-content:space-between;margin-top:10px}
+.criterion input{position:absolute;opacity:0}
+.criterion label span{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;border-radius:12px;border:1px solid #d4e2e3;background:#f6faf9}
+.criterion input:focus-visible+span{outline:3px solid #365ccd}
+.criterion input:checked+span{background:#007d78;color:white;border-color:#007d78}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;min-height:40px}
+.checks input{width:19px;height:19px;accent-color:#007d78;flex:none}
+.desk .save{width:100%;min-height:49px}
+.desk .empty{text-align:center;padding:36px 18px}
+.desk .empty svg{width:105px}
+.desk .empty p{max-width:450px;margin:15px auto 22px}
+@media(max-width:749px){
+ .desk{padding:16px 14px 32px}
+ .desk .switch{width:100%}
+ .desk .switch button{flex:1;padding:8px;font-size:14px}
+ .desk .filters,.desk .metrics{gap:8px}
+ .desk .metrics span{font-size:13px;border-radius:16px;padding:12px 9px}
+ .desk .metrics b{font-size:23px}
+ .desk .patterns,#review{padding:16px}
+ .desk .trend{grid-template-columns:1.5fr 1fr 54px;gap:8px}
+ .workbench{display:block}
+ #inbox{max-height:260px;margin-bottom:18px}
+ .criterion>div{gap:5px}
+ .criterion{font-size:15px}
+ .checks{grid-template-columns:1fr}
+}
+@keyframes breathing{50%{box-shadow:0 4px #ae3737,0 0 0 17px #ffdad963}}
+@keyframes wave{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.92)}65%{transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideWord{from{opacity:.2;transform:translateY(9px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fillStep{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+@keyframes nod{0%,100%{transform:rotate(0)}45%{transform:rotate(-6deg) translateY(-3px)}}
+.jol button,dialog button,.desk button{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,scale .16s}
+.jol button:active:not(:disabled),dialog button:active:not(:disabled),.desk button:active{scale:.97}
+#lesson-title,#lesson>.coach,#lesson>.scenario,#lesson>.landmarks,#lesson #booth,#page .content,.desk,#review>h2,.desk .metrics,#saved:not(:empty),.jol .toast:not([hidden]){animation:arrive .3s ease-out both}
+#lesson .landmarks li,#inbox button{animation:slideWord .24s ease-out both}
+#lesson .coach svg,.banner svg,.bubble svg{transform-origin:50% 85%;animation:nod .7s ease-out .1s}
+.jol #dock button[aria-pressed=true] svg,dialog[open],#booth audio:not([hidden]){animation:popIn .28s ease-out}
+details[open]>:not(summary){animation:arrive .22s ease-out}
+.quiet-motion *, .quiet-motion *:before, .quiet-motion *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#booth audio{width:100%}
+#meter.measured i{animation:none;transition:transform .08s linear}
+.jol #page summary,.jol .map-help summary{background:transparent}
+.jol #panel .map-help p{display:block;margin:12px 0 4px}
+.jol #panel .map-help p[lang=kk]{color:#006b66}
+#lesson .coach+.meaning{margin-top:18px}
+.desk #inbox button strong{font-size:17px}
+.desk #inbox button small{display:block;color:#315f69}
+#inbox button:focus-visible,#teacher button:focus-visible{outline:3px solid #365ccd}
+#teacher .criterion label{position:relative}
+#teacher .criterion input{inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+#teacher .switch button[aria-pressed=true]{animation:popIn .24s ease-out}
+#teacher .trend progress{animation:fillStep .4s ease-out;transform-origin:left}
+#teacher .checks input:checked+span{font-weight:600}
+@media(max-width:480px){
+ #lesson #guide{font-size:15px}
+ .desk #inbox{grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+ #inbox button{scroll-snap-align:start}
+ .desk .trend{line-height:1.25}
+ .desk .metrics span{font-size:12px}
+ .desk #review{margin-top:16px}
+ .desk .criterion{flex-wrap:wrap;gap:6px}
+ .desk .criterion>div{margin-left:auto}
+ .desk .filters{gap:10px}
+ .desk .filters select{padding:8px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#meter i{animation:none}}
+
+#dock{grid-template-columns:repeat(3,minmax(0,1fr));max-width:390px}
+#lesson .location{display:block;margin:0 44px 9px 0;color:#007872;font-weight:650}
+#lesson-title{margin-right:28px}
+#lesson .scenario{margin:18px 0 12px;font-size:17px;line-height:1.47}
+#lesson .landmarks{list-style:none;padding:0;counter-reset:point;margin:12px 0 16px}
+#lesson .landmarks li{counter-increment:point;display:flex;align-items:center;gap:10px;padding:6px 0;line-height:1.35}
+#lesson .landmarks li:before{content:counter(point);display:grid;place-items:center;flex:none;background:#d8f3ed;color:#006762;height:28px;width:28px;font-size:14px;font-weight:bold;border-radius:50%}
+#lesson .landmarks li:nth-child(2){animation-delay:.06s}
+#lesson .landmarks li:nth-child(3){animation-delay:.12s}
+#lesson .model{font-size:17px;color:#005e5b;line-height:1.5}
+#lesson .model .listen{display:block}
+#lesson:has(#booth[data-mode=preview]) .coach,
+#lesson:has(#booth[data-mode=preview]) .landmarks,
+#lesson:has(#booth[data-mode=preview]) .scenario{display:none}
+#page .preferences{padding:15px;background:white;border-radius:16px;border:1px solid #d8e4e6}
+#page .preferences summary{cursor:pointer;color:#1a5660;font-weight:650;background:transparent}
+#page .preferences .settings{padding:8px 0;box-shadow:none;border:0}
+#page .listen-back audio{width:100%;margin:12px 0 0}
+#page .guide-note{padding:16px;background:#e6f5f2;border-radius:16px;line-height:1.55}
+#page .my-work[open] summary{color:#006b65}
+#page .my-work[open] p{line-height:1.55}
+#page .my-work[open] button{margin-top:15px}
+@media(max-width:450px){
+ #lesson .scenario{font-size:16px}
+ #lesson .landmarks li{font-size:15px}
+ #lesson #guide{margin:7px auto 17px}
+ #lesson #booth{margin-top:12px}
+}
+
+/* Подсказка уже содержит ориентиры в нужном порядке. */
+#lesson .landmarks:has(+ #example[open]){display:none}
+#lesson #example summary{min-height:25px}
+#lesson #example[open] .model{animation:arrive .22s ease-out}
+#lesson #booth{background:white}
+#lesson #booth[data-mode=live] #guide{margin:6px auto 14px}
+#lesson #booth[data-mode=live] #mic{margin-bottom:9px}
+#lesson #booth #msg:empty{display:none}
+@media(min-height:540px){
+ #lesson #booth:is([data-mode=idle],[data-mode=pending],[data-mode=live]){
+  position:sticky;bottom:-1px;z-index:2;box-shadow:0 22px 0 white
+ }
+}
+@media(max-height:740px){
+ #lesson #booth #mic{width:62px;height:62px;margin:4px auto 12px}
+ #lesson #booth #guide{font-size:14px;margin:3px auto 14px;line-height:1.35}
+ #lesson #storageNote{margin-top:4px}
+ #lesson .scenario{margin:9px 0}
+ #lesson .model{font-size:15px}
+ #lesson #booth{margin-top:10px}
+}
+@container(max-width:700px){
+ #page .talks .banner p{font-size:14px}
+ #page .topics{gap:9px}
+ #page .talks h2{margin:18px 0 10px}
+}
+#page{bottom:var(--dock);scroll-padding-bottom:16px}
+.jol.reading{background:#f4f8f7}
+.jol.reading .field,.jol.reading aside{visibility:hidden}
+#page .content{padding-bottom:22px}
+@container(min-width:921px){
+ #page{bottom:calc(var(--dock) + 10px)}
+}
+@container(max-height:500px){
+ #page{bottom:80px}
+ .jol.reading #dock{width:min(380px,94%)}
+}
+
+#booth [hidden]{display:none!important}
+@media(max-height:740px){
+ #lesson #booth:is([data-mode=idle],[data-mode=pending],[data-mode=live]){
+  display:grid;grid-template-columns:78px 1fr;align-items:center;gap:0 8px;padding:10px 0 0;text-align:left
+ }
+ #lesson #booth:is([data-mode=idle],[data-mode=pending],[data-mode=live]) #guide{margin:0;grid-column:2;grid-row:1}
+ #lesson #booth:is([data-mode=idle],[data-mode=pending],[data-mode=live]) #mic{grid-column:1;grid-row:1/3;margin:5px auto 10px;width:54px;height:54px}
+ #booth #storageNote,#booth #msg{grid-column:1/-1;text-align:center}
+ #booth #clock:empty{display:none}
+ #booth #meter:not([hidden]){height:28px;gap:3px;justify-content:start}
+ #booth #meter i{height:21px}
+ #booth[data-mode=live] #clock{grid-column:2;font-size:13px}
+ #booth #storageNote{font-size:12px}
+ #lesson .coach,#lesson #example{padding:8px 10px}
+ #lesson .scenario{font-size:15px;line-height:1.35}
+ #lesson .location{margin-bottom:4px}
+ #lesson-title{margin-bottom:10px}
+ #lesson .coach{font-size:15px}
+ #lesson #example .model{line-height:1.3}
+ #lesson #example .model strong{font-size:16px;line-height:1.3}
+}
+@media(max-height:600px){
+ dialog:has(#lesson-title){padding:15px 12px;max-height:96dvh}
+ #lesson #example summary{font-size:14px}
+ #lesson .coach svg{width:36px;height:40px}
+ #lesson .coach{gap:7px}
+ #lesson #booth #guide{font-size:13px}
+ #lesson #booth{margin-top:6px}
+}
