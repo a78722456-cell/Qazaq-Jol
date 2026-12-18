@@ -27,6 +27,8 @@ private/
 *.key
 *.pfx
 *.zip
+*.apk
+*.7z
 *.pyc
 *.mp4
 *.flac

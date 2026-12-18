@@ -2,3 +2,5 @@
 *.cmd text eol=crlf
 *.mp3 binary
 *.wav binary
+*.pdf binary
+*.pptx binary
