@@ -6,4 +6,4 @@ set "SOYLE_PORT=8768"
 set "ASR_MODEL=gigaam-large"
 set "ASR_DEVICE=auto"
 set "SOYLE_COURSE=standard"
-call start.cmd
+call start-classic.cmd

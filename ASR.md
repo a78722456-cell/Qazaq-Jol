@@ -162,7 +162,7 @@ Large занимает 592 МБ в INT8, плюс 1,18 ГБ для произв�
 
 ### Быстрый режим
 
-На подготовленном компьютере [start-fast.cmd](start-fast.cmd) запускает стандартные задания на http://127.0.0.1:8767/ с отдельным каталогом сборки. [start.cmd](start.cmd) по умолчанию использует порт 8765 и автоматически подбирает модель. Для чистой установки сначала выполните базовые шаги [README](README.md). Ускорение на NVIDIA под Windows устанавливается из корня проекта.
+На подготовленном компьютере [start-fast.cmd](start-fast.cmd) запускает стандартные задания на http://127.0.0.1:8767/ с отдельным каталогом сборки. [start-classic.cmd](start-classic.cmd) по умолчанию использует порт 8765 и автоматически подбирает модель. Для чистой установки сначала выполните базовые шаги [README](README.md). Ускорение на NVIDIA под Windows устанавливается из корня проекта.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-gpu.txt
@@ -186,7 +186,7 @@ ONNX Runtime CUDA устанавливается отдельно от CPU-за�
 | ASR_WORDS | 1 для GigaAM и Whisper CUDA | При 0 отключить выдачу меток слов |
 | ASR_BEAM | 1 | Только Whisper, допустимо от 1 до 5 |
 | ASR_COMPUTE | int8_float16 | Только Whisper CUDA, можно сравнить float16 |
-| SOYLE_COURSE | standard | Для API путешествий задать travel и использовать start.cmd |
+| SOYLE_COURSE | standard | Для API путешествий задать travel и использовать start-classic.cmd |
 
 ## Как воспроизвести
 

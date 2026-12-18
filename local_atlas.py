@@ -5,7 +5,9 @@ import http.client
 from http.cookies import CookieError, SimpleCookie
 import io
 import json
+import os
 import subprocess
+import sys
 import time
 import wave
 from http.server import ThreadingHTTPServer
@@ -250,7 +252,6 @@ def local_speech():
             if res.status != 200 or "route" not in json.loads(res.read()).get("tasks", {}):
                 raise RuntimeError("Port 8768 is occupied by another service.")
         except ConnectionRefusedError:
-            import os
             binary = HOME / "target" / "quality" / "release" / "soyle.exe"
             env = dict(os.environ, SOYLE_PORT=str(SPEECH_PORT), ASR_MODEL="gigaam-large",
                        SOYLE_COURSE="standard", ASR_DEVICE="auto")
@@ -275,9 +276,55 @@ def local_speech():
             child.wait(timeout=5)
 
 
-if __name__ == "__main__":
+class AtlasServer(ThreadingHTTPServer):
+    # Windows can otherwise let a second process listen on the same port.
+    allow_reuse_address = os.name != "nt"
+
+
+def atlas_running():
+    """Do not open another application that happens to use this port."""
+    conn = http.client.HTTPConnection("127.0.0.1", PORT, timeout=3)
+    try:
+        conn.request("GET", "/")
+        response = conn.getresponse()
+        if response.status != 200:
+            return False
+        header = response.read(4 * 1024 * 1024)[:1024]
+        return b"data-local-asr data-school" in header and b"<title>Qazaq Jol" in header
+    except (OSError, http.client.HTTPException):
+        return False
+    finally:
+        conn.close()
+
+
+def show_site(open_browser):
+    url = f"http://127.0.0.1:{PORT}/"
+    print(url, flush=True)
+    if open_browser and os.environ.get("QAZAQ_JOL_NO_BROWSER") != "1":
+        import webbrowser
+        if not webbrowser.open(url):
+            print("Open the address above in Chrome or Edge.", flush=True)
+
+
+def main(open_browser=False):
     if not (BUILD / "index.html").is_file():
         raise SystemExit("Build qazaq-jol first.")
-    with ThreadingHTTPServer(("127.0.0.1", PORT), Atlas) as server, local_speech():
-        print(f"http://127.0.0.1:{PORT}/", flush=True)
+    try:
+        server = AtlasServer(("127.0.0.1", PORT), Atlas)
+    except OSError as exc:
+        if atlas_running():
+            print("Qazaq Jol is already running. Using the existing window.")
+            show_site(open_browser)
+            return
+        raise SystemExit(f"Cannot start Qazaq Jol on port {PORT}: {exc}") from exc
+    with server, local_speech():
+        print("Keep this window open. Press Ctrl+C to stop.")
+        show_site(open_browser)
         server.serve_forever()
+
+
+if __name__ == "__main__":
+    try:
+        main(open_browser="--open" in sys.argv)
+    except KeyboardInterrupt:
+        pass
